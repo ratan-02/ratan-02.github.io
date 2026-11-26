@@ -1,0 +1,33 @@
+// ====================================================================
+// DAX Measures Library for Personal Expense Tracker & Budget Dashboard
+// Compatible with Power BI Desktop
+// ====================================================================
+
+// 1. Total Spending
+Total_Expense = SUM(sample_expenses[amount])
+
+// 2. Monthly Budget Amount
+Monthly_Budget = 8000.00
+
+// 3. Remaining Available Budget
+Remaining_Budget = [Monthly_Budget] - [Total_Expense]
+
+// 4. Budget Utilization Percentage
+Budget_Utilization = DIVIDE([Total_Expense], [Monthly_Budget], 0)
+
+// 5. Total Transactions Count
+Total_Transactions = COUNTROWS(sample_expenses)
+
+// 6. Average Cost Per Expense
+Average_Expense = AVERAGE(sample_expenses[amount])
+
+// 7. Maximum Single Expense
+Highest_Expense = MAX(sample_expenses[amount])
+
+// 8. Dynamic Alert Banner
+Alert_Message = 
+IF(
+    [Total_Expense] > [Monthly_Budget],
+    "⚠️ BUDGET EXCEEDED by Rs. " & FORMAT([Total_Expense] - [Monthly_Budget], "#,##0.00"),
+    "✅ WITHIN BUDGET - Remaining: Rs. " & FORMAT([Remaining_Budget], "#,##0.00")
+)
